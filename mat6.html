@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Matriz 4x4 - Operações</title>
+</head>
+<body>
+<script>
+  const ordem = 4;
+  let matriz = [];
+
+ 
+  alert("Digite os elementos da matriz 4x4:");
+  for (let i = 0; i < ordem; i++) {
+    matriz[i] = [];
+    for (let j = 0; j < ordem; j++) {
+      let valor = parseFloat(prompt(`Digite o valor para posição [${i}][${j}]:`));
+      matriz[i][j] = isNaN(valor) ? 0 : valor; // trata caso não seja número
+    }
+  }
+
+  console.log("Matriz 4x4:");
+  for (let i = 0; i < ordem; i++) {
+    console.log(matriz[i].join("\t"));
+  }
+
+  let somaQuadradosColuna1 = 0;
+  for (let i = 0; i < ordem; i++) {
+    somaQuadradosColuna1 += Math.pow(matriz[i][0], 2);
+  }
+
+  let somaTerceiraLinha = 0;
+  for (let j = 0; j < ordem; j++) {
+    somaTerceiraLinha += matriz[2][j];
+  }
+
+  let somaDiagonalPrincipal = 0;
+  for (let i = 0; i < ordem; i++) {
+    somaDiagonalPrincipal += matriz[i][i];
+  }
+
+
+  let somaIndiceParLinha2 = 0;
+  for (let j = 0; j < ordem; j += 2) {
+    somaIndiceParLinha2 += matriz[1][j];
+  }
+
+  // Exibir os resultados
+  alert(
+    "Resultados:\n" +
+    "a) Matriz impressa no console.\n" +
+    `b) Soma dos quadrados da 1ª coluna: ${somaQuadradosColuna1}\n` +
+    `c) Soma da 3ª linha: ${somaTerceiraLinha}\n` +
+    `d) Soma da diagonal principal: ${somaDiagonalPrincipal}\n` +
+    `e) Soma dos elementos de índice par da 2ª linha: ${somaIndiceParLinha2}`
+  );
+
+</script>
+</body>
+</html>
